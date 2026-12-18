@@ -1,0 +1,17 @@
+resources:
+  pipelines:
+    gold:
+      name: coupa-advanced-gold
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      continuous: false
+      edition: ADVANCED
+      channel: CURRENT
+      root_path: ../src/gold
+      libraries:
+        - glob:
+            include: ../src/gold/**
+      environment:
+        dependencies:
+          - ../dist/sdp_utils-0.2.0-*.whl

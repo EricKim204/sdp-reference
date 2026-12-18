@@ -1,0 +1,17 @@
+resources:
+  pipelines:
+    suppliers:
+      name: coupa-advanced-suppliers
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      continuous: false
+      edition: ADVANCED
+      channel: CURRENT
+      root_path: ../src/suppliers
+      libraries:
+        - glob:
+            include: ../src/suppliers/**
+      environment:
+        dependencies:
+          - ../dist/sdp_utils-0.2.0-*.whl

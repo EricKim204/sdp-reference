@@ -1,0 +1,17 @@
+resources:
+  pipelines:
+    payables:
+      name: coupa-advanced-payables
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      continuous: false
+      edition: ADVANCED
+      channel: CURRENT
+      root_path: ../src/payables
+      libraries:
+        - glob:
+            include: ../src/payables/**
+      environment:
+        dependencies:
+          - ../dist/sdp_utils-0.2.0-*.whl

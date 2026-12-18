@@ -1,0 +1,13 @@
+dataset,proposed_pipeline,accountable_team_example,deadline_example,required_input,dependency_type,if_input_late,reason
+suppliers,suppliers,Supplier data,Daily 06:00,Supplier extract,Current cycle,Hold supplier publication,Own the supplier key once
+supplier_addresses,suppliers,Supplier data,Daily 06:00,suppliers,Current cycle,Hold supplier publication,Same supplier snapshot
+supplier_contacts,suppliers,Supplier data,Daily 06:00,suppliers,Current cycle,Hold supplier publication,Same supplier snapshot
+requisitions,procurement,Procurement,Hourly,Requisition extract,Current cycle,Hold requisition output,Same owner and deadline as orders
+purchase_orders,procurement,Procurement,Hourly,suppliers,Reference only,Keep supplier ID and defer validation,Order capture can continue
+purchase_order_lines,procurement,Procurement,Hourly,purchase_orders,Current cycle,Hold complete order output,Reconcile lines to header
+invoices,payables,Accounts payable,Every 15 minutes,purchase_orders,Reference only,Keep order ID and defer matching,Capture is independent of matching
+invoice_lines,payables,Accounts payable,Every 15 minutes,invoices,Current cycle,Hold complete invoice output,Reconcile lines to header
+payments,payables,Accounts payable,Every 15 minutes,Payment extract,Current cycle,Flag missing payment feed,Ingest payment records only
+matched_invoices,finance publication,Finance,Daily 09:00,suppliers,Current business date,Hold publication,Require current supplier status
+matched_invoices,finance publication,Finance,Daily 09:00,purchase_orders,Current business date,Hold publication,Require complete purchase orders
+matched_invoices,finance publication,Finance,Daily 09:00,invoices,Current business date,Hold publication,Require complete invoices

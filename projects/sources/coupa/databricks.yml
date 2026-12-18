@@ -1,0 +1,35 @@
+bundle:
+  name: coupa-sdp-advanced
+  databricks_cli_version: ">=1.25.0"
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Existing sandbox catalog
+  schema:
+    description: Dedicated, developer-specific sandbox schema
+
+artifacts:
+  sdp_utils:
+    type: whl
+    path: .
+    build: uv build --wheel --out-dir dist ../../..
+
+sync:
+  exclude:
+    - tests/**
+    - "sample.sql"
+
+targets:
+  dev:
+    default: true
+    mode: development
+    resources:
+      pipelines:
+        finance:
+          # Missing lines need a new input. Fail fast in this development exercise.
+          configuration:
+            pipelines.numUpdateRetryAttempts: "0"
+            pipelines.maxFlowRetryAttempts: "0"

@@ -1,0 +1,17 @@
+resources:
+  pipelines:
+    procurement:
+      name: coupa-advanced-procurement
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      continuous: false
+      edition: ADVANCED
+      channel: CURRENT
+      root_path: ../src/procurement
+      libraries:
+        - glob:
+            include: ../src/procurement/**
+      environment:
+        dependencies:
+          - ../dist/sdp_utils-0.2.0-*.whl
